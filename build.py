@@ -140,9 +140,26 @@ buildKinds(); render();
 </body></html>"""
 
 
+PRIVATE_ONLY = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Work Doc Portal</title>
+<link rel="stylesheet" href="private-documents/style.css">
+</head>
+<body><main>
+<h1>Work Doc Portal</h1>
+<a class="download" href="private-documents/">Open private documents</a>
+</main></body>
+</html>
+"""
+
+
 def build():
     items = load()
-    html = TEMPLATE.replace("__DATA__", json.dumps(items))
+    html = TEMPLATE.replace("__DATA__", json.dumps(items)) if items else PRIVATE_ONLY
     (HERE / "index.html").write_text(html)
     print(f"wrote index.html — {len(items)} entries")
 
